@@ -3,7 +3,7 @@ import { type ZodSchema } from 'zod';
 import { AppError } from '../utils/errors';
 
 export const validate = (schema: ZodSchema) => {
-  return (req: Request, res: Response, next: NextFunction): void => {
+  return (req: Request, _res: Response, next: NextFunction): void => {
     try {
       const result = schema.safeParse(req.body);
       if (!result.success) {
@@ -26,7 +26,7 @@ export const validate = (schema: ZodSchema) => {
 };
 
 export const validateQuery = (schema: ZodSchema) => {
-  return (req: Request, res: Response, next: NextFunction): void => {
+  return (req: Request, _res: Response, next: NextFunction): void => {
     try {
       const result = schema.safeParse(req.query);
       if (!result.success) {

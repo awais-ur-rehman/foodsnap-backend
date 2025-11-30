@@ -31,7 +31,7 @@ export class CloudinaryService {
       cloudinary.uploader
         .upload_stream(uploadOptions, (error, result) => {
           if (error) {
-            logger.error('Cloudinary upload error:', error);
+            logger.error({ error }, 'Cloudinary upload error');
             reject(new Error('Failed to upload image to Cloudinary'));
             return;
           }
@@ -53,10 +53,10 @@ export class CloudinaryService {
   static async deleteImage(publicId: string): Promise<boolean> {
     try {
       const result = await cloudinary.uploader.destroy(publicId);
-      logger.info(`Cloudinary delete result for ${publicId}:`, result);
+      logger.info({ publicId, result }, 'Cloudinary delete result');
       return result.result === 'ok';
     } catch (error) {
-      logger.error('Cloudinary delete error:', error);
+      logger.error({ error, publicId }, 'Cloudinary delete error');
       return false;
     }
   }

@@ -86,7 +86,7 @@ export class RecipeService {
         Recipe.countDocuments(query),
       ]);
 
-      return { recipes: recipes as IRecipe[], total };
+      return { recipes: recipes as unknown as IRecipe[], total };
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : String(error);
       const errorStack = error instanceof Error ? error.stack : undefined;
@@ -138,7 +138,7 @@ export class RecipeService {
 
       return recipe;
     } catch (error) {
-      logger.error('Error updating favorite:', error);
+      logger.error({ error, userId, recipeId }, 'Error updating favorite');
       return null;
     }
   }
@@ -152,7 +152,7 @@ export class RecipeService {
 
       return recipe;
     } catch (error) {
-      logger.error('Error deleting recipe:', error);
+      logger.error({ error, userId, recipeId }, 'Error deleting recipe');
       return null;
     }
   }

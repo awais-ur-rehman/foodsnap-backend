@@ -43,7 +43,7 @@ export class AuthService {
 
     return jwt.sign(payload, env.jwtSecret, {
       expiresIn: env.jwtExpiresIn,
-    });
+    } as jwt.SignOptions);
   }
 
   static verifyJWT(token: string): AuthUser {

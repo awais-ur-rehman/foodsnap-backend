@@ -24,7 +24,7 @@ app.use(rateLimitMiddleware);
 
 app.use('/api/v1', routes);
 
-app.get('/health', (req, res) => {
+app.get('/health', (_req, res) => {
   res.status(200).json({
     status: 'ok',
     timestamp: new Date().toISOString(),
@@ -41,7 +41,7 @@ const startServer = async (): Promise<void> => {
       logger.info(`Server running on port ${env.port} in ${env.nodeEnv} mode`);
     });
   } catch (error) {
-    logger.error('Failed to start server:', error);
+    logger.error({ error }, 'Failed to start server');
     process.exit(1);
   }
 };

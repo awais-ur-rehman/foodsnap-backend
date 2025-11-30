@@ -4,7 +4,7 @@ import { AppError } from '../utils/errors';
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 
 const fileFilter = (
-  req: Express.Request,
+  _req: Express.Request,
   file: Express.Multer.File,
   cb: multer.FileFilterCallback
 ): void => {

@@ -5,7 +5,7 @@ import { AppError } from '../utils/errors';
 
 export const authMiddleware = async (
   req: AuthenticatedRequest,
-  res: Response,
+  _res: Response,
   next: NextFunction
 ): Promise<void> => {
   try {

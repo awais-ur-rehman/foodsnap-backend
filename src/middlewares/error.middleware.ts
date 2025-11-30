@@ -4,9 +4,9 @@ import { logger } from '../utils/logger';
 
 export const errorMiddleware = (
   err: Error | AppError,
-  req: Request,
+  _req: Request,
   res: Response,
-  next: NextFunction
+  _next: NextFunction
 ): void => {
   if (err instanceof AppError) {
     res.status(err.statusCode).json({
@@ -16,7 +16,7 @@ export const errorMiddleware = (
     return;
   }
 
-  logger.error('Unhandled error:', err);
+  logger.error({ err }, 'Unhandled error');
 
   res.status(500).json({
     status: 500,
